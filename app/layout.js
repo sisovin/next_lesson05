@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -22,6 +23,25 @@ export default function RootLayout({ children }) {
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        <nav className="p-4 bg-gray-900 text-white sticky top-0 z-10">
+          <ul className="flex space-x-4">
+            <li>
+              <Link href="/" prefetch={true}>
+                Home
+              </Link>
+            </li>
+            <li>
+              <Link href="/about" prefetch={false}>
+                About
+              </Link>
+            </li>
+            <li>
+              <Link href="/blog" prefetch={false}>
+                Blogs
+              </Link>
+            </li>
+          </ul>
+        </nav>
         {children}
       </body>
     </html>
